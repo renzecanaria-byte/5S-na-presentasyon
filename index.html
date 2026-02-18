@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5S ng Produktibong Trabaho</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap');
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #050505;
+            overflow: hidden;
+            color: white;
+        }
+
+        .stage {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: background 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .rotating-disc-container {
+            position: absolute;
+            right: -12%;
+            width: 650px;
+            height: 650px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 1.1s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+            z-index: 5;
+        }
+
+        .ring {
+            width: 100%;
+            height: 100%;
+            border: 1.5px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        .node {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.5s;
+        }
+
+        .node.active {
+            background: #FFD700;
+            color: #000;
+            box-shadow: 0 0 30px #FFD700;
+            transform: scale(1.15);
+        }
+
+        .content-box {
+            position: absolute;
+            left: 8%;
+            top: 5%; 
+            width: 40%;
+            max-height: 80%; 
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .slide-content {
+            display: none;
+            animation: slideIn 0.8s forwards;
+        }
+
+        .slide-content.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 5%;
+            left: 8%;
+            display: flex;
+            gap: 15px;
+            z-index: 20;
+        }
+
+        .btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 12px 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 14px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+        }
+
+        .btn:hover { 
+            background: #FFD700; 
+            color: #000; 
+            border-color: #FFD700; 
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+        }
+
+        /* Styling para sa Citation Box */
+        .citation-section {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.4;
+        }
+        .citation-section strong {
+            color: #FFD700;
+        }
+    </style>
+</head>
+<body>
+    <div id="stage" class="stage" style="background: radial-gradient(circle at 20% 50%, #111, #050505);">
+        
+        <div class="content-box">
+            <!-- Slide 0: Intro with Citations -->
+            <div id="content-0" class="slide-content active">
+                <h1 class="text-5xl font-bold mb-2 tracking-tight">Ano ang 5S?</h1>
+                <h2 class="text-xl text-yellow-400 mb-3 font-light italic">Ang Pundasyon ng Kaayusan</h2>
+                <p class="text-lg text-gray-300 leading-snug max-w-md">
+                    Ang 5S ay isang sistema ng pagsasaayos sa trabaho mula sa Japan. 
+                    Layunin nito ang maging <span class="text-white font-bold">produktibo, ligtas, at de-kalidad</span> 
+                    ang bawat gawain sa pamamagitan ng tamang disiplina sa ating kapaligiran.
+                </p>
+                
+                <!-- Added Citations here -->
+                <div class="citation-section max-w-md">
+                    <p class="mb-1"><i class="fa-solid fa-book-open mr-2"></i><strong>Mga Sanggunian:</strong></p>
+                    <p>Hirano, H. (1995). <em>5 Pillars of the Visual Workplace</em>. Productivity Press.</p>
+                    <p>Toyota Motor Corporation. <em>The Toyota Production System (TPS)</em>.</p>
+                    <p>American Society for Quality (ASQ). <em>Lean Essentials: What is 5S?</em></p>
+                </div>
+            </div>
+
+            <!-- Slide 1: Sort -->
+            <div id="content-1" class="slide-content">
+                <h1 class="text-5xl font-bold mb-2 tracking-tight">SORT (Seiri)</h1>
+                <h2 class="text-xl text-yellow-400 mb-3 font-light italic">Suriin / Paghihiwalay</h2>
+                <p class="text-lg text-gray-300 leading-snug max-w-md">
+                    Ang Seiri ay tungkol sa paghihiwalay ng mga bagay na kailangan sa hindi kailangan.
+                    Tinatanggal ang mga gamit na hindi ginagamit upang maiwasan ang kalat.
+                    Nakakatulong ito para mas malinaw ang lugar at mas madali ang paghahanap ng kagamitan.
+                </p>
+            </div>
+
+            <!-- Slide 2: Set in Order -->
+            <div id="content-2" class="slide-content">
+                <h1 class="text-5xl font-bold mb-2 tracking-tight">SET IN ORDER (Seiton)</h1>
+                <h2 class="text-xl text-yellow-400 mb-3 font-light italic">Sinupin / Pag-aayos</h2>
+                <p class="text-lg text-gray-300 leading-snug max-w-md">
+                    Layunin ng Seiton na ilagay ang lahat ng bagay sa tamang lugar.
+                    Lahat ng kagamitan ay may nakalaang puwesto at malinaw ang label.
+                    Nakakatulong ito sa pagiging organisado at sa pag-iwas sa oras na nasasayang sa paghahanap ng gamit.
+                </p>
+            </div>
+
+            <!-- Slide 3: Shine -->
+            <div id="content-3" class="slide-content">
+                <h1 class="text-5xl font-bold mb-2 tracking-tight">SHINE (Seiso)</h1>
+                <h2 class="text-xl text-yellow-400 mb-3 font-light italic">Simutin / Paglilinis</h2>
+                <p class="text-lg text-gray-300 leading-snug max-w-md">
+                    Ang Seiso ay tungkol sa regular na paglilinis ng lugar at kagamitan.
+                    Pinapanatiling malinis ang workplace para maiwasan ang aksidente at pagkasira ng kagamitan.
+                    Nakakatulong ito sa pagpapabuti ng kaligtasan at kalusugan ng mga manggagawa.
+                </p>
+            </div>
+
+            <!-- Slide 4: Standardize -->
+            <div id="content-4" class="slide-content">
+                <h1 class="text-5xl font-bold mb-2 tracking-tight">STANDARDIZE (Seiketsu)</h1>
+                <h2 class="text-xl text-yellow-400 mb-3 font-light italic">Siguraduhin / Standarsasyon</h2>
+                <p class="text-lg text-gray-300 leading-snug max-w-md">
+                    Layunin ng Seiketsu na gawing standard ang proseso ng pagsasaayos at paglilinis.
+                    Gumagawa ng checklist o patakaran upang masiguradong sinusunod ng lahat ang tamang proseso.
+                    Nakakatulong ito na mapanatili ang maayos at malinis na workplace sa pangmatagalang panahon.
+                </p>
+            </div>
+
+            <!-- Slide 5: Sustain -->
+            <div id="content-5" class="slide-content">
+                <h1 class="text-5xl font-bold mb-2 tracking-tight">SUSTAIN (Shitsuke)</h1>
+                <h2 class="text-xl text-yellow-400 mb-3 font-light italic">Sariling Disiplina</h2>
+                <p class="text-lg text-gray-300 leading-snug max-w-md">
+                    Ang Shitsuke ay tungkol sa disiplina at pagpapanatili ng 5S araw-araw.
+                    Pinapahalagahan nito ang habit ng mga empleyado na laging maayos, malinis, at sumusunod sa standard.
+                    Nakakatulong ito sa pagpapatibay ng kultura ng kaayusan at pagiging produktibo.
+                </p>
+            </div>
+        </div>
+
+        <div class="rotating-disc-container" id="wheel">
+            <div class="ring">
+                <div class="node active"><i class="fa-solid fa-circle-question mb-1 text-xl"></i><span>5S?</span></div>
+                <div class="node"><i class="fa-solid fa-filter mb-1 text-xl"></i><span>1S</span></div>
+                <div class="node"><i class="fa-solid fa-layer-group mb-1 text-xl"></i><span>2S</span></div>
+                <div class="node"><i class="fa-solid fa-sparkles mb-1 text-xl"></i><span>3S</span></div>
+                <div class="node"><i class="fa-solid fa-check-double mb-1 text-xl"></i><span>4S</span></div>
+                <div class="node"><div class="fa-solid fa-heart mb-1 text-xl"></div><span>5S</span></div>
+                
+                <div class="absolute w-32 h-32 bg-white/10 rounded-full flex items-center justify-center border border-white/20">
+                    <div class="w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center text-black font-bold text-xl">
+                        5S
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" onclick="prevSlide()"><i class="fa-solid fa-arrow-left mr-2"></i>Bumalik</button>
+            <button class="btn" onclick="nextSlide()">Susunod<i class="fa-solid fa-arrow-right ml-2"></i></button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 6;
+        const wheel = document.getElementById('wheel');
+        const stage = document.getElementById('stage');
+        
+        const colors = [
+            'radial-gradient(circle at 20% 50%, #111, #050505)',
+            'radial-gradient(circle at 20% 50%, #1a365d, #050505)',
+            'radial-gradient(circle at 20% 50%, #1a4d2e, #050505)',
+            'radial-gradient(circle at 20% 50%, #4d1a1a, #050505)',
+            'radial-gradient(circle at 20% 50%, #3b1a4d, #050505)',
+            'radial-gradient(circle at 20% 50%, #4d3b1a, #050505)'
+        ];
+
+        function updateSlide() {
+            const rotation = -currentSlide * 60;
+            wheel.style.transform = `rotate(${rotation}deg)`;
+
+            const nodes = document.querySelectorAll('.node');
+            nodes.forEach((node, index) => {
+                node.classList.remove('active');
+                if(index === currentSlide) node.classList.add('active');
+                
+                const nodeBaseRotation = index * 60;
+                node.style.transform = `rotate(${nodeBaseRotation}deg) translate(320px) rotate(${rotation * -1 - nodeBaseRotation}deg)`;
+            });
+
+            const contents = document.querySelectorAll('.slide-content');
+            contents.forEach((content, index) => {
+                content.classList.toggle('active', index === currentSlide);
+            });
+
+            stage.style.background = colors[currentSlide];
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlide();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlide();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        updateSlide();
+    </script>
+</body>
+</html>
